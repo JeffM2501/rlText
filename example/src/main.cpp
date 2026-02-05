@@ -34,6 +34,8 @@ Use this as a starting point or replace it with your code.
 
 rltFont ttfFont;
 
+Font rayFont = { 0 };
+
 float fontSize = 20;
 RenderTexture renderTexture = { 0 };
 
@@ -50,7 +52,10 @@ void GameInit()
 	rltAddGlyphSetFromString(u8"~¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþ", fontSet);
 
 	// load a ttf font with the defined font set, if you do not provide a set, the standard set will be used.
-	ttfFont = rltLoadFontTTF("resources/Vera.ttf", fontSize, &fontSet);
+	ttfFont = rltLoadFontTTF("resources/Futura-CondensedMedium-Oblique.ttf", fontSize, &fontSet);
+
+
+	rayFont = LoadFontEx("resources/Futura-CondensedMedium-Oblique.ttf", fontSize, 0,0);
 
 	// add a custom glyph to the font
 	Image logo = LoadImage("resources/raylib_logo.png");
@@ -110,8 +115,8 @@ void GameDraw()
 
 	// Text with newlines
 	std::string textWithNewlines = "This is text with newlines\nI am more Text\nCheck out my sweet bounding box!";
-	rltDrawText(textWithNewlines, fontSize, Vector2{ 10,fontSize * 3 }, WHITE, &ttfFont);
-
+	//rltDrawText(textWithNewlines, fontSize, Vector2{ 10,fontSize * 3 }, WHITE, &ttfFont);
+	DrawTextEx(rayFont, textWithNewlines.c_str(), Vector2{ 10, fontSize * 3 }, fontSize, fontSize / 10, WHITE);
 	// bounding box of text with newlines
 	auto rectSize = rltMeasureText(textWithNewlines, fontSize, &ttfFont);
 	Rectangle bounds = { 10,fontSize * 3, rectSize.x, rectSize.y };
