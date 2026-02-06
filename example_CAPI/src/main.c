@@ -60,13 +60,13 @@ void GameInit()
 	Image logo = LoadImage("resources/raylib_logo.png");
 	ImageResize(&logo, (int)fontSize, (int)fontSize);
 	int codePointSize = 0;
-	rltcAddGlpyhToFont(&ttfFont, GetCodepoint(u8"😊", &codePointSize), logo, Vector2Zero(), 0, (Rectangle){0,0,0,0});
+	rltcAddGlpyhToFont(ttfFont, GetCodepoint(u8"😊", &codePointSize), logo, Vector2Zero(), 0, (Rectangle){0,0,0,0});
 	UnloadImage(logo);
 
 	// add custom color glpyh to the font
 	Image colorEmoji = LoadImage("resources/face-with-tears-of-joy_1f602.png");
 	ImageResize(&colorEmoji, (int)fontSize, (int)fontSize);
-	rltcAddGlpyhToFont(&ttfFont, GetCodepoint(u8"😂", &codePointSize), colorEmoji, Vector2Zero(), 0, (Rectangle) { 0, 0, 0, 0 });
+	rltcAddGlpyhToFont(ttfFont, GetCodepoint(u8"😂", &codePointSize), colorEmoji, Vector2Zero(), 0, (Rectangle) { 0, 0, 0, 0 });
 	UnloadImage(colorEmoji);
 
 	renderTexture = LoadRenderTexture((int)(400 * GetWindowScaleDPI().x), (int)(400 * GetWindowScaleDPI().y));
