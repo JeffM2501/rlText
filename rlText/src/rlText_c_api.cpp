@@ -84,25 +84,25 @@ void rltcSetTextYFlip(bool flip)
     rltSetTextYFlip(flip);
 }
 
-void rltcDrawTextJustified(const char* text, float size, const Vector2& position, Color tint, rltcAllignment allignment, rltcFont font)
+void rltcDrawTextJustified(const char* text, float size, Vector2 position, Color tint, rltcAllignment allignment, rltcFont font)
 {
     rltAllignment align = rltAllignment::Left;
     switch (allignment)
     {
-    case rltcAllignment::Left:
+    case rltcAllignmentLeft:
         align = rltAllignment::Left;
         break;
-    case rltcAllignment::Center:
+    case rltcAllignmentCenter:
         align = rltAllignment::Center;
         break;
-    case rltcAllignment::Right:
+    case rltcAllignmentRight:
         align = rltAllignment::Right;
         break;
     }
     rltDrawTextJustified(std::string_view(text), size, position, tint, align, (rltFont*)font);
 }
 
-float rltcDrawTextWrapped(const char* text, float size, const Vector2& position, float width, Color tint, rltcFont* font)
+float rltcDrawTextWrapped(const char* text, float size, Vector2 position, float width, Color tint, rltcFont* font)
 {
     return rltDrawTextWrapped(std::string_view(text), size, position, width, tint, (rltFont*)font);
 }

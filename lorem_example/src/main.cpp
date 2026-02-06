@@ -59,14 +59,14 @@ void GameInit()
 
 	// add a custom glyph to the font
 	Image logo = LoadImage("resources/raylib_logo.png");
-	ImageResize(&logo, fontSize, fontSize);
+	ImageResize(&logo, int(fontSize), int(fontSize));
 
 	int codePointSize = 0;
 	rltAddGlpyhToFont(&ttfFont, GetCodepoint(u8"😊", &codePointSize), logo);
 
-	oldFont = LoadFontEx("resources/Vera.ttf", fontSize, nullptr, 0);
+	oldFont = LoadFontEx("resources/Vera.ttf", int(fontSize), nullptr, 0);
 
-	oldFontScaled = LoadFontEx("resources/Vera.ttf", fontSize * GetWindowScaleDPI().y, nullptr, 0);
+	oldFontScaled = LoadFontEx("resources/Vera.ttf", int(fontSize) * GetWindowScaleDPI().y, nullptr, 0);
 }
 
 void GameCleanup()
@@ -98,7 +98,7 @@ void GameDraw()
 	rltDrawText(TextNewlines, fontSize, Vector2{ 10, 280 }, WHITE, &ttfFont);
 
 	rltDrawText("New Font Wrapped", 20, Vector2{ 10,380 }, WHITE);
-	rltDrawTextWrapped(Text, fontSize, Vector2{ 10, 400 }, GetScreenWidth(), WHITE, &ttfFont);
+	rltDrawTextWrapped(Text, fontSize, Vector2{ 10, 400 }, float(GetScreenWidth()), WHITE, &ttfFont);
 
 
 

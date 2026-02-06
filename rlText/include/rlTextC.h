@@ -62,16 +62,16 @@ extern "C" {            // Prevents name mangling of functions
 
     void rltcSetTextYFlip(bool flip);
 
-    enum rltcAllignment
+    typedef enum rltcAllignment
     {
-        Left,
-        Center,
-        Right,
-    };
+       rltcAllignmentLeft,
+       rltcAllignmentCenter,
+       rltcAllignmentRight,
+    }rltcAllignment;
 
-    void rltcDrawTextJustified(const char* text, float size, const Vector2& position, Color tint, rltcAllignment allignment, rltcFont font);
+    void rltcDrawTextJustified(const char* text, float size, Vector2 position, Color tint, rltcAllignment allignment, rltcFont font);
 
-    float rltcDrawTextWrapped(const char* text, float size, const Vector2& position, float width, Color tint, rltcFont* font);
+    float rltcDrawTextWrapped(const char* text, float size, Vector2 position, float width, Color tint, rltcFont* font);
 
     Vector2 rltMeasureText(const char* text, float size, rltcFont font);
 

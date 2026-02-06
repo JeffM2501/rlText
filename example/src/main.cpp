@@ -52,25 +52,25 @@ void GameInit()
 	rltAddGlyphSetFromString(u8"~¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþ", fontSet);
 
 	// load a ttf font with the defined font set, if you do not provide a set, the standard set will be used.
-	ttfFont = rltLoadFontTTF("resources/Futura-CondensedMedium-Oblique.ttf", fontSize, &fontSet);
+	ttfFont = rltLoadFontTTF("resources/Vera.ttf", fontSize, &fontSet);
 
 
-	rayFont = LoadFontEx("resources/Futura-CondensedMedium-Oblique.ttf", fontSize, 0,0);
+	rayFont = LoadFontEx("resources/Vera.ttf", int(fontSize), 0,0);
 
 	// add a custom glyph to the font
 	Image logo = LoadImage("resources/raylib_logo.png");
-	ImageResize(&logo, fontSize, fontSize);
+	ImageResize(&logo, int(fontSize), int(fontSize));
 	int codePointSize = 0;
 	rltAddGlpyhToFont(&ttfFont, GetCodepoint(u8"😊", &codePointSize), logo);
 	UnloadImage(logo);
 
 	// add custom color glpyh to the font
 	Image colorEmoji = LoadImage("resources/face-with-tears-of-joy_1f602.png");
-	ImageResize(&colorEmoji, fontSize, fontSize);
+	ImageResize(&colorEmoji, int(fontSize), int(fontSize));
 	rltAddGlpyhToFont(&ttfFont, GetCodepoint(u8"😂", &codePointSize), colorEmoji);
 	UnloadImage(colorEmoji);
 
-	renderTexture = LoadRenderTexture(400 * GetWindowScaleDPI().x, 400 * GetWindowScaleDPI().y);
+	renderTexture = LoadRenderTexture(int(400 * GetWindowScaleDPI().x), int(400 * GetWindowScaleDPI().y));
 }
 
 void GameCleanup()
@@ -95,7 +95,7 @@ void GameDraw()
 
 	DrawRectangle(0, 0, 10, 10, RED);
 
-	float y = 200 + sinf(GetTime() / 2) * 70;
+	float y = 200 + sinf(float(GetTime() / 2)) * 70;
 
 	rltDrawText(TextFormat("I am in the render texture at Y %0.0f", y), fontSize * GetWindowScaleDPI().y, Vector2{ 20, y }, WHITE, &ttfFont);
 
@@ -125,7 +125,7 @@ void GameDraw()
 	// Text fit to a width with word wrap
 	float width = 350 + sinf(float(GetTime() / 5)) * 100;
 	rltDrawTextWrapped(u8"😂 This is text fit to a width. I am more Text How do you like me now?... how many lines does this come out to?  who knows? Here are some Unicode characters to hold you over ÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒ\n\a#FFFFFFFF😊💩", fontSize, Vector2{ 10,fontSize * 7 }, width, RAYWHITE, &ttfFont);
-	DrawLine(int(width), fontSize * 7, int(width), fontSize * 14, SKYBLUE);
+	DrawLine(int(width), int(fontSize * 7), int(width), int(fontSize * 14), SKYBLUE);
 
 	// font atlas with glyph rects
 	Vector2 offset = { 500,fontSize * 10 };
